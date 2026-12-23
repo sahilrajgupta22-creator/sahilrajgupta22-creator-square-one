@@ -40,7 +40,7 @@ The full pipeline is in task1/solution.ipynb. It runs top to bottom without erro
 | Baseline (always median Elo) | 246.2 |
 | Final model | 158.5 |
 
-This is validation MAE, not the hidden test score.
+This is validation MAE
 
 ## Reproducibility
 - Fixed seed (`SEED = 42`) everywhere.
