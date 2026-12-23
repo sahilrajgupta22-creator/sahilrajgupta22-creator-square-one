@@ -1,8 +1,8 @@
 # Square One - Task 1: Chess Elo Prediction
 
-**Name:** [Your Name]
-**Roll Number:** [Your Roll Number]
-**GitHub:** [your-username]
+**Name:** Sahil Raj Gupta
+**Roll Number:** [260101087]
+**GitHub:** [sahilrajgupta22-creator]
 
 ## Overview
 The goal is to predict the Elo rating of the White and Black players (`white_elo`, `black_elo`) for each game in `test.csv`. The metric is MAE (lower is better).
