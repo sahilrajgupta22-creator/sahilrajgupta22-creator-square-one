@@ -7,9 +7,9 @@
 **GitHub:** sahilrajgupta22-creator
 
 ## Overview
-The goal is to predict the Elo rating of the White and Black players (`white_elo`, `black_elo`) for each game in `test.csv`. The metric is MAE (lower is better).
+The goal is to predict the Elo rating of the White and Black players (white_elo, black_elo) for each game in test.csv. The metric is MAE (lower is better).
 
-The full pipeline is in `task1/solution.ipynb`. It runs top to bottom without errors and creates `task1/submission.csv`.
+The full pipeline is in task1/solution.ipynb. It runs top to bottom without errors and creates task1/submission.csv.
 
 ## Approach
 
@@ -28,6 +28,7 @@ The full pipeline is in `task1/solution.ipynb`. It runs top to bottom without er
 - Per colour: captures, checks, castling, promotions, piece-type moves, early queen/king moves, captures and checks in opening/middle/end, undo moves and early centre control.
 - Per game: length, checkmate flag, first capture/check, opening moves, time control and result.
 - Three "text views" of the moves (SAN, UCI and an abstract piece-only version). Each is read by a TF-IDF + Ridge model, and its out-of-fold prediction is used as an extra feature (stacking).
+- without abstract piece-only column MAE was approx. 170 
 
 **4. Model**
 - `HistGradientBoostingRegressor` (loss = absolute error, to match MAE), one model for White and one for Black.
@@ -45,15 +46,6 @@ This is validation MAE, not the hidden test score.
 - Fixed seed (`SEED = 42`) everywhere.
 - Out-of-fold predictions for stacking, so there is no leakage.
 - Duplicates are removed before the train/validation split.
-- Only `pandas`, `numpy`, `matplotlib` and `scikit-learn` are used (see `task1/requirements.txt`).
+- Only `pandas`, `numpy`, `matplotlib`,`seaborn` and `scikit-learn` are used (see `task1/requirements.txt`).
 - No external data, no rating lookups and no pre-trained models were used.
 
-## Repository structure
-```
-task1/
-├── submission.csv
-├── solution.ipynb
-└── requirements.txt
-README.md
-```
-Task 2 (bonus chess bot) was not attempted.
